@@ -1,0 +1,15 @@
+
+<flow name="getOrderStatus">
+
+  <http:listener path="/orders/{id}" />
+
+  <ee:transform>
+      <ee:set-payload>
+      {
+        orderId: attributes.uriParams.id,
+        status: "Shipped"
+      }
+      </ee:set-payload>
+  </ee:transform>
+
+</flow>

@@ -1,0 +1,7 @@
+{
+  "name": "getCustomerInfo",
+  "description": "Retrieve customer information",
+  "parameters": {
+    "customerId": "string"
+  }
+}

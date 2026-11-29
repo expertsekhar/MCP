@@ -1,0 +1,19 @@
+
+<flow name="getCustomerInfo">
+
+  <http:listener path="/customers/{id}" />
+
+  <set-variable variableName="customerId"
+                value="#[attributes.uriParams.id]" />
+
+  <ee:transform>
+      <ee:set-payload>
+      {
+        id: vars.customerId,
+        name: "John Doe",
+        tier: "Gold"
+      }
+      </ee:set-payload>
+  </ee:transform>
+
+</flow>

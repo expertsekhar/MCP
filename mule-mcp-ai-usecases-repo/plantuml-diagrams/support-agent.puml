@@ -1,0 +1,8 @@
+
+@startuml
+actor Customer
+Customer -> "AI Agent"
+"AI Agent" -> "MCP Server"
+"MCP Server" -> "MuleSoft API"
+"MuleSoft API" -> "CRM System"
+@enduml
