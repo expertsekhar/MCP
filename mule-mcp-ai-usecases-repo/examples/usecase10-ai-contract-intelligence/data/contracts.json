@@ -1,0 +1,65 @@
+{
+  "contracts": [
+    {
+      "contract_id": "CTR-1001",
+      "title": "Enterprise SaaS Subscription Agreement",
+      "contract_type": "SaaS",
+      "party": "Apex Manufacturing Ltd",
+      "counterparty": "CloudNorth Systems Pvt Ltd",
+      "status": "active",
+      "effective_date": "2025-01-01",
+      "expiry_date": "2026-12-31",
+      "auto_renewal": true,
+      "notice_days": 90,
+      "owner": "Procurement",
+      "risk_tags": ["auto_renewal", "data_processing"],
+      "clauses": [
+        {"clause_id":"CL-1001-A","type":"renewal","heading":"Automatic renewal","text":"The agreement renews for successive one-year terms unless either party gives written notice at least 90 days before expiry.","risk":"medium"},
+        {"clause_id":"CL-1001-B","type":"data_protection","heading":"Data processing","text":"The provider shall process customer personal data only on documented instructions and apply appropriate technical and organisational safeguards.","risk":"high"},
+        {"clause_id":"CL-1001-C","type":"liability","heading":"Limitation of liability","text":"Aggregate liability is capped at fees paid in the preceding twelve months, subject to stated exceptions.","risk":"medium"}
+      ]
+    },
+    {
+      "contract_id": "CTR-1002",
+      "title": "Logistics Services Master Agreement",
+      "contract_type": "Services",
+      "party": "Apex Manufacturing Ltd",
+      "counterparty": "Northstar Logistics LLP",
+      "status": "active",
+      "effective_date": "2024-04-01",
+      "expiry_date": "2027-03-31",
+      "auto_renewal": false,
+      "notice_days": 60,
+      "owner": "Supply Chain",
+      "risk_tags": ["service_levels"],
+      "clauses": [
+        {"clause_id":"CL-1002-A","type":"service_level","heading":"Service levels","text":"The logistics provider shall meet the agreed delivery and shipment visibility service levels in Schedule B.","risk":"low"},
+        {"clause_id":"CL-1002-B","type":"termination","heading":"Termination for cause","text":"Either party may terminate for material breach not remedied within thirty days after written notice.","risk":"medium"}
+      ]
+    },
+    {
+      "contract_id": "CTR-1003",
+      "title": "Consulting Statement of Work",
+      "contract_type": "SOW",
+      "party": "Apex Manufacturing Ltd",
+      "counterparty": "BlueRiver Advisory Services",
+      "status": "expiring",
+      "effective_date": "2026-01-01",
+      "expiry_date": "2027-01-15",
+      "auto_renewal": false,
+      "notice_days": 30,
+      "owner": "IT",
+      "risk_tags": ["deliverable_acceptance", "missing_insurance_evidence"],
+      "clauses": [
+        {"clause_id":"CL-1003-A","type":"deliverables","heading":"Acceptance","text":"Deliverables are subject to written acceptance by the customer project manager against the agreed acceptance criteria.","risk":"low"},
+        {"clause_id":"CL-1003-B","type":"insurance","heading":"Insurance evidence","text":"The supplier shall maintain appropriate professional indemnity insurance during the engagement.","risk":"high"}
+      ]
+    }
+  ],
+  "obligations": [
+    {"obligation_id":"OB-2001","contract_id":"CTR-1001","description":"Complete annual security assurance review","owner":"Information Security","due_date":"2026-11-30","status":"overdue"},
+    {"obligation_id":"OB-2002","contract_id":"CTR-1001","description":"Issue renewal decision and notice if required","owner":"Procurement","due_date":"2026-10-02","status":"due"},
+    {"obligation_id":"OB-2003","contract_id":"CTR-1002","description":"Review quarterly service-level report","owner":"Supply Chain","due_date":"2026-12-20","status":"open"},
+    {"obligation_id":"OB-2004","contract_id":"CTR-1003","description":"Confirm final deliverable acceptance","owner":"IT","due_date":"2027-01-10","status":"open"}
+  ]
+}
