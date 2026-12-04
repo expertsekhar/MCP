@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+  <http:listener-config name="httpListener">
+    <http:listener-connection host="0.0.0.0" port="${http.port}"/>
+  </http:listener-config>
+  <flow name="customer-360-details">
+    <http:listener config-ref="httpListener" path="/api/customers/{customerId}" allowedMethods="GET"/>
+    <set-variable variableName="customerId" value="#[attributes.uriParams.customerId]"/>
+    <logger level="INFO" message="Customer 360 details requested; customerId=#[vars.customerId]"/>
+    <!-- Replace with secured System API calls to CRM, sales, support, billing and interaction systems. -->
+    <set-payload value="#[{\"customerId\": vars.customerId, \"message\": \"Configure backend system APIs and DataWeave aggregation\"}]"/>
+  </flow>
+</mule>

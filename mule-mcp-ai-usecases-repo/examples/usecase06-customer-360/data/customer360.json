@@ -1,0 +1,162 @@
+{
+  "customers": [
+    {
+      "id": "C1001",
+      "name": "Acme Industries",
+      "segment": "Enterprise",
+      "status": "Active",
+      "crm": {
+        "health_score": 82,
+        "account_owner": "Demo Account Owner",
+        "open_opportunities": [
+          {
+            "id": "OP-6001",
+            "name": "Analytics Expansion",
+            "amount": 420000,
+            "stage": "Proposal"
+          }
+        ]
+      },
+      "support": {
+        "open_tickets": 2,
+        "tickets": [
+          {
+            "id": "T-1001",
+            "priority": "High",
+            "status": "Open",
+            "subject": "Production integration latency"
+          },
+          {
+            "id": "T-1002",
+            "priority": "Medium",
+            "status": "Pending",
+            "subject": "Dashboard access"
+          }
+        ]
+      },
+      "billing": {
+        "outstanding": 125000,
+        "overdue": 0,
+        "invoices": [
+          {
+            "id": "INV-1001",
+            "status": "Due",
+            "amount": 125000
+          }
+        ]
+      },
+      "interactions": [
+        {
+          "type": "Meeting",
+          "date": "2026-11-25",
+          "summary": "Quarterly business review"
+        },
+        {
+          "type": "Email",
+          "date": "2026-11-28",
+          "summary": "Shared platform adoption plan"
+        }
+      ]
+    },
+    {
+      "id": "C1002",
+      "name": "Northwind Traders",
+      "segment": "Mid-Market",
+      "status": "Active",
+      "crm": {
+        "health_score": 68,
+        "account_owner": "Demo Account Owner",
+        "open_opportunities": [
+          {
+            "id": "OP-6002",
+            "name": "CRM Modernization",
+            "amount": 250000,
+            "stage": "Discovery"
+          }
+        ]
+      },
+      "support": {
+        "open_tickets": 1,
+        "tickets": [
+          {
+            "id": "T-2001",
+            "priority": "Low",
+            "status": "Open",
+            "subject": "User provisioning question"
+          }
+        ]
+      },
+      "billing": {
+        "outstanding": 0,
+        "overdue": 0,
+        "invoices": []
+      },
+      "interactions": [
+        {
+          "type": "Call",
+          "date": "2026-11-20",
+          "summary": "Renewal planning"
+        }
+      ]
+    },
+    {
+      "id": "C1003",
+      "name": "Contoso Ltd",
+      "segment": "Enterprise",
+      "status": "At Risk",
+      "crm": {
+        "health_score": 41,
+        "account_owner": "Demo Account Owner",
+        "open_opportunities": [
+          {
+            "id": "OP-6003",
+            "name": "Service Renewal",
+            "amount": 180000,
+            "stage": "Negotiation"
+          }
+        ]
+      },
+      "support": {
+        "open_tickets": 3,
+        "tickets": [
+          {
+            "id": "T-3001",
+            "priority": "High",
+            "status": "Open",
+            "subject": "Critical data sync issue"
+          },
+          {
+            "id": "T-3002",
+            "priority": "High",
+            "status": "Pending",
+            "subject": "Delayed incident resolution"
+          },
+          {
+            "id": "T-3003",
+            "priority": "Medium",
+            "status": "Open",
+            "subject": "Reporting discrepancy"
+          }
+        ]
+      },
+      "billing": {
+        "outstanding": 90000,
+        "overdue": 90000,
+        "invoices": [
+          {
+            "id": "INV-3001",
+            "status": "Overdue",
+            "amount": 90000
+          }
+        ]
+      },
+      "interactions": [
+        {
+          "type": "Email",
+          "date": "2026-11-26",
+          "summary": "Escalation follow-up required"
+        }
+      ]
+    }
+  ]
+}
