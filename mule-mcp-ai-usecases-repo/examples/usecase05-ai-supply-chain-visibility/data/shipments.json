@@ -1,0 +1,5 @@
+[
+ {"shipment_id":"SHP-7001","po_id":"PO-9001","supplier_id":"SUP-1001","status":"in_transit","origin":"Chennai, India","destination":"Kolkata, India","eta":"2026-12-08","last_checkpoint":"Regional transit hub"},
+ {"shipment_id":"SHP-7002","po_id":"PO-9002","supplier_id":"SUP-1002","status":"delayed","origin":"Pune, India","destination":"Bengaluru, India","eta":"2026-12-05","last_checkpoint":"Dispatch pending"},
+ {"shipment_id":"SHP-7003","po_id":"PO-9003","supplier_id":"SUP-1003","status":"exception","origin":"Ho Chi Minh City, Vietnam","destination":"Kolkata, India","eta":"2026-12-10","last_checkpoint":"Documentation review"}
+]

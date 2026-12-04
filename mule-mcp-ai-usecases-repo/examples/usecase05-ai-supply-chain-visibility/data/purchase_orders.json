@@ -1,0 +1,5 @@
+[
+ {"po_id":"PO-9001","supplier_id":"SUP-1001","status":"partially_received","currency":"INR","amount":1500000,"expected_date":"2026-12-08","shipment_id":"SHP-7001"},
+ {"po_id":"PO-9002","supplier_id":"SUP-1002","status":"open","currency":"INR","amount":780000,"expected_date":"2026-12-05","shipment_id":"SHP-7002"},
+ {"po_id":"PO-9003","supplier_id":"SUP-1003","status":"at_risk","currency":"INR","amount":460000,"expected_date":"2026-12-10","shipment_id":"SHP-7003"}
+]

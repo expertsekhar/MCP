@@ -1,0 +1,5 @@
+[
+ {"supplier_id":"SUP-1001","name":"Sunrise Components","category":"Solar modules","risk_tier":"low","country":"India","on_time_delivery_pct":96,"quality_score":94,"status":"active"},
+ {"supplier_id":"SUP-1002","name":"Apex Power Systems","category":"Inverters","risk_tier":"medium","country":"India","on_time_delivery_pct":88,"quality_score":91,"status":"active"},
+ {"supplier_id":"SUP-1003","name":"Global Cable Works","category":"Electrical cables","risk_tier":"high","country":"Vietnam","on_time_delivery_pct":72,"quality_score":83,"status":"watch"}
+]
