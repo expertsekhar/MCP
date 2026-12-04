@@ -1,0 +1,16 @@
+{
+ "accounts":[
+  {"account_id":"ACC-1001","name":"Acme Industries","industry":"Manufacturing","region":"APAC","annual_revenue":125000000,"tier":"enterprise"},
+  {"account_id":"ACC-1002","name":"Northwind Traders","industry":"Retail","region":"EMEA","annual_revenue":48000000,"tier":"business"},
+  {"account_id":"ACC-1003","name":"Contoso Energy","industry":"Energy","region":"APAC","annual_revenue":91000000,"tier":"enterprise"}
+ ],
+ "opportunities":[
+  {"opportunity_id":"OPP-2001","account_id":"ACC-1001","name":"Enterprise Integration Platform","stage":"proposal","amount":750000,"probability":0.6,"close_date":"2027-01-30","owner":"A. Sharma"},
+  {"opportunity_id":"OPP-2002","account_id":"ACC-1002","name":"Retail Analytics Expansion","stage":"qualification","amount":420000,"probability":0.3,"close_date":"2027-02-15","owner":"M. Das"},
+  {"opportunity_id":"OPP-2003","account_id":"ACC-1003","name":"Renewables Data Modernisation","stage":"negotiation","amount":700000,"probability":0.8,"close_date":"2027-01-15","owner":"R. Sen"}
+ ],
+ "campaigns":[
+  {"campaign_id":"CMP-3001","name":"Enterprise AI Webinar","channel":"webinar","status":"active","spend":85000,"influenced_opportunity_ids":["OPP-2001"]},
+  {"campaign_id":"CMP-3002","name":"Renewables Executive Roundtable","channel":"event","status":"completed","spend":120000,"influenced_opportunity_ids":["OPP-2003"]}
+ ]
+}
