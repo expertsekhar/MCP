@@ -12,6 +12,6 @@ def test_shipments_and_purchase_orders():
  assert client.get("/api/purchase-orders?status=at_risk").json()["count"]==1
 def test_exceptions_and_missing():
  data=client.get("/api/exceptions").json()
- assert data["count"]==3
+ assert data["count"]==4
  assert client.get("/api/shipments/UNKNOWN").status_code==404
- assert TOOLS["get_supply_chain_exceptions"]()["count"]==3
+ assert TOOLS["get_supply_chain_exceptions"]()["count"]==4
