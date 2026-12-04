@@ -1,0 +1,31 @@
+{
+  "receivables": [
+    {"invoice_id":"AR-1001","customer":"Acme Industries","due_date":"2026-11-20","amount":250000,"outstanding":100000,"status":"overdue","currency":"INR"},
+    {"invoice_id":"AR-1002","customer":"Northwind Traders","due_date":"2026-12-18","amount":180000,"outstanding":180000,"status":"open","currency":"INR"},
+    {"invoice_id":"AR-1003","customer":"Contoso Ltd","due_date":"2026-10-30","amount":90000,"outstanding":90000,"status":"disputed","currency":"INR"}
+  ],
+  "payables": [
+    {"bill_id":"AP-2001","vendor":"Apex Components","due_date":"2026-12-12","amount":125000,"status":"due_soon","currency":"INR"},
+    {"bill_id":"AP-2002","vendor":"Northstar Logistics","due_date":"2026-12-08","amount":90000,"status":"overdue","currency":"INR"},
+    {"bill_id":"AP-2003","vendor":"BlueRiver Packaging","due_date":"2026-12-28","amount":75000,"status":"scheduled","currency":"INR"}
+  ],
+  "cashflow": {
+    "as_of":"2026-12-01",
+    "opening_cash":500000,
+    "expected_inflows":370000,
+    "planned_outflows":290000,
+    "net_forecast_movement":80000,
+    "projected_closing_cash":580000,
+    "currency":"INR",
+    "classification":"illustrative_forecast_not_bank_balance"
+  },
+  "treasury_positions": [
+    {"account_ref":"BANK-DEMO-01","institution":"Example Bank A","entity":"Demo India Pvt Ltd","available_balance":320000,"currency":"INR","as_of":"2026-12-01T09:00:00+05:30","classification":"synthetic_demo_position"},
+    {"account_ref":"BANK-DEMO-02","institution":"Example Bank B","entity":"Demo India Pvt Ltd","available_balance":180000,"currency":"INR","as_of":"2026-12-01T09:00:00+05:30","classification":"synthetic_demo_position"}
+  ],
+  "liquidity_forecast": [
+    {"period":"2026-12","opening":500000,"inflows":370000,"outflows":290000,"closing":580000,"currency":"INR"},
+    {"period":"2027-01","opening":580000,"inflows":260000,"outflows":340000,"closing":500000,"currency":"INR"},
+    {"period":"2027-02","opening":500000,"inflows":310000,"outflows":355000,"closing":455000,"currency":"INR"}
+  ]
+}
