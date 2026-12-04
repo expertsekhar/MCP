@@ -1,0 +1,24 @@
+{
+ "as_of":"2026-12-04",
+ "risks":[
+  {"risk_id":"RSK-1001","title":"Unauthorized access to sensitive business data","category":"cybersecurity","rating":"high","status":"open","owner":"Information Security","description":"Potential unauthorized access due to inconsistent access reviews.","control_ids":["CTL-2001","CTL-2002"]},
+  {"risk_id":"RSK-1002","title":"Third-party service disruption","category":"third_party","rating":"medium","status":"monitoring","owner":"Vendor Management","description":"Critical supplier outage may affect business service availability.","control_ids":["CTL-2003"]},
+  {"risk_id":"RSK-1003","title":"Incomplete retention and disposal evidence","category":"data_governance","rating":"high","status":"open","owner":"Data Governance","description":"Evidence of scheduled data disposal is not consistently retained.","control_ids":["CTL-2004"]}
+ ],
+ "controls":[
+  {"control_id":"CTL-2001","name":"Privileged access review","domain":"access_management","status":"effective","owner":"IAM Operations","frequency":"quarterly","last_tested":"2026-10-15","risk_ids":["RSK-1001"]},
+  {"control_id":"CTL-2002","name":"MFA enforcement monitoring","domain":"identity_security","status":"needs_review","owner":"Security Operations","frequency":"monthly","last_tested":"2026-08-01","risk_ids":["RSK-1001"]},
+  {"control_id":"CTL-2003","name":"Critical supplier continuity review","domain":"third_party_risk","status":"effective","owner":"Vendor Management","frequency":"annual","last_tested":"2026-09-10","risk_ids":["RSK-1002"]},
+  {"control_id":"CTL-2004","name":"Retention and disposal evidence check","domain":"data_governance","status":"ineffective","owner":"Data Governance","frequency":"quarterly","last_tested":"2026-07-20","risk_ids":["RSK-1003"]}
+ ],
+ "evidence":[
+  {"evidence_id":"EVD-3001","control_id":"CTL-2001","type":"access_review_report","period":"2026-Q3","status":"accepted","source":"synthetic://evidence/access-review-q3"},
+  {"evidence_id":"EVD-3002","control_id":"CTL-2002","type":"mfa_compliance_export","period":"2026-08","status":"needs_validation","source":"synthetic://evidence/mfa-aug"},
+  {"evidence_id":"EVD-3003","control_id":"CTL-2004","type":"disposal_certificate","period":"2026-Q2","status":"missing","source":"synthetic://evidence/disposal-q2"}
+ ],
+ "findings":[
+  {"finding_id":"FND-4001","title":"MFA monitoring evidence incomplete","severity":"high","status":"open","owner":"Security Operations","due_date":"2026-11-30","control_id":"CTL-2002"},
+  {"finding_id":"FND-4002","title":"Disposal evidence not retained","severity":"high","status":"in_progress","owner":"Data Governance","due_date":"2026-12-15","control_id":"CTL-2004"},
+  {"finding_id":"FND-4003","title":"Supplier continuity review action","severity":"medium","status":"closed","owner":"Vendor Management","due_date":"2026-10-31","control_id":"CTL-2003"}
+ ]
+}
