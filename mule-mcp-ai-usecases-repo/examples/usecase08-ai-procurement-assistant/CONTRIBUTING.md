@@ -1,0 +1,1 @@
+Keep data synthetic and tool interfaces read-only. Add tests for success, not-found, filter behavior, authorization boundaries and downstream failures. Document all runtime and transport assumptions. Human approval and ERP authorization remain outside the LLM boundary.
