@@ -1,0 +1,1 @@
+Use synthetic fixtures only. Add tests for totals, filters, not-found behavior, authorization boundaries and downstream errors. Do not add write-enabled financial tools without a separately reviewed authorization, dual-control, idempotency and audit design.
