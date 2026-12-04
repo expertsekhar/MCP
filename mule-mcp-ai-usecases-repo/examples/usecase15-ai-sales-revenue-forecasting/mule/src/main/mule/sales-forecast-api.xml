@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+ <http:listener-config name="listener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+ <http:request-config name="salesService"><http:request-connection host="${sales.service.host}" port="${sales.service.port}" protocol="HTTP"/></http:request-config>
+ <flow name="sales-health"><http:listener config-ref="listener" path="/api/health" allowedMethods="GET"/><http:request config-ref="salesService" method="GET" path="/api/health"/></flow>
+ <flow name="opportunities"><http:listener config-ref="listener" path="/api/opportunities" allowedMethods="GET"/><http:request config-ref="salesService" method="GET" path="/api/opportunities"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="revenue-forecast"><http:listener config-ref="listener" path="/api/forecast" allowedMethods="GET"/><http:request config-ref="salesService" method="GET" path="/api/forecast"/></flow>
+ <flow name="deal-risks"><http:listener config-ref="listener" path="/api/deal-risks" allowedMethods="GET"/><http:request config-ref="salesService" method="GET" path="/api/deal-risks"/></flow>
+ <flow name="sales-performance"><http:listener config-ref="listener" path="/api/sales/performance" allowedMethods="GET"/><http:request config-ref="salesService" method="GET" path="/api/sales/performance"/></flow>
+</mule>
