@@ -1,0 +1,14 @@
+{
+ "suppliers":[
+  {"supplier_id":"SUP-001","name":"Apex Components","category":"Electrical components","risk":"medium","onboarding_status":"approved","rating":4.2},
+  {"supplier_id":"SUP-002","name":"Northstar Logistics Parts","category":"Logistics and spares","risk":"high","onboarding_status":"approved","rating":3.5},
+  {"supplier_id":"SUP-003","name":"BlueRiver Packaging","category":"Packaging","risk":"low","onboarding_status":"approved","rating":4.6}],
+ "requisitions":[
+  {"requisition_id":"PR-3001","requester":"Maya Rao","department":"Manufacturing","description":"Control panels and electrical components","estimated_value":420000,"status":"pending_approval","cost_centre":"MFG-01"},
+  {"requisition_id":"PR-3002","requester":"Arjun Sen","department":"Supply Chain","description":"Packaging material replenishment","estimated_value":125000,"status":"converted","cost_centre":"SCM-02"},
+  {"requisition_id":"PR-3003","requester":"Neha Iyer","department":"IT","description":"Network switches","estimated_value":275000,"status":"sourcing","cost_centre":"IT-01"}],
+ "purchase_orders":[
+  {"po_id":"PO-8101","requisition_id":"PR-3001","supplier_id":"SUP-001","amount":420000,"currency":"INR","status":"awaiting_approval","approval_stage":"Finance","delivery_status":"not_dispatched","expected_delivery":"2026-12-20","budget_variance":0},
+  {"po_id":"PO-8102","requisition_id":"PR-3002","supplier_id":"SUP-003","amount":118000,"currency":"INR","status":"open","approval_stage":"completed","delivery_status":"on_track","expected_delivery":"2026-12-12","budget_variance":0},
+  {"po_id":"PO-8103","requisition_id":"PR-3003","supplier_id":"SUP-002","amount":310000,"currency":"INR","status":"at_risk","approval_stage":"completed","delivery_status":"late","expected_delivery":"2026-11-28","budget_variance":35000}]
+}
