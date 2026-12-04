@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+      http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+  <http:listener-config name="listener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+  <http:request-config name="manufacturingService"><http:request-connection host="${manufacturing.service.host}" port="${manufacturing.service.port}" protocol="HTTP"/></http:request-config>
+  <flow name="manufacturing-health">
+    <http:listener config-ref="listener" path="/api/health" allowedMethods="GET"/>
+    <http:request config-ref="manufacturingService" method="GET" path="/api/health"/>
+  </flow>
+  <flow name="production-lines">
+    <http:listener config-ref="listener" path="/api/production/lines" allowedMethods="GET"/>
+    <http:request config-ref="manufacturingService" method="GET" path="/api/production/lines"/>
+  </flow>
+  <flow name="work-orders">
+    <http:listener config-ref="listener" path="/api/work-orders" allowedMethods="GET"/>
+    <http:request config-ref="manufacturingService" method="GET" path="/api/work-orders">
+      <http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params>
+    </http:request>
+  </flow>
+  <flow name="oee-snapshot">
+    <http:listener config-ref="listener" path="/api/oee" allowedMethods="GET"/>
+    <http:request config-ref="manufacturingService" method="GET" path="/api/oee">
+      <http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params>
+    </http:request>
+  </flow>
+</mule>
