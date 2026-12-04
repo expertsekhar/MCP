@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+ <http:listener-config name="listener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+ <http:request-config name="portfolioService"><http:request-connection host="${portfolio.service.host}" port="${portfolio.service.port}" protocol="HTTP"/></http:request-config>
+ <flow name="portfolio-health"><http:listener config-ref="listener" path="/api/health" allowedMethods="GET"/><http:request config-ref="portfolioService" method="GET" path="/api/health"/></flow>
+ <flow name="projects"><http:listener config-ref="listener" path="/api/projects" allowedMethods="GET"/><http:request config-ref="portfolioService" method="GET" path="/api/projects"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="milestones"><http:listener config-ref="listener" path="/api/milestones" allowedMethods="GET"/><http:request config-ref="portfolioService" method="GET" path="/api/milestones"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="resources"><http:listener config-ref="listener" path="/api/resources" allowedMethods="GET"/><http:request config-ref="portfolioService" method="GET" path="/api/resources"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="portfolio-summary"><http:listener config-ref="listener" path="/api/portfolio/summary" allowedMethods="GET"/><http:request config-ref="portfolioService" method="GET" path="/api/portfolio/summary"/></flow>
+</mule>
