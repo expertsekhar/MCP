@@ -56,8 +56,8 @@ def sla_summary():
 def search_knowledge(q: Optional[str]=None):
     rows=DATA["knowledge"]
     if q:
-        term=q.lower()
-        rows=[x for x in rows if term in (x["title"]+" "+x["category"]+" "+x["summary"]+" "+" ".join(x["keywords"])).lower()]
+        terms=[term for term in q.lower().split() if term]
+        rows=[x for x in rows if all(term in (x["title"]+" "+x["category"]+" "+x["summary"]+" "+" ".join(x["keywords"])).lower() for term in terms)]
     return {"count":len(rows),"items":rows}
 
 @app.get("/api/operations/summary")
