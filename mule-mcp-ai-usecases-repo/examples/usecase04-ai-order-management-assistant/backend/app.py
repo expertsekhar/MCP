@@ -15,6 +15,12 @@ def health(): return {"status":"ok","service":"order-management"}
 def list_orders(status:str|None=None):
  rows=orders if not status else [x for x in orders if x["status"]==status.lower()]
  return {"count":len(rows),"items":rows}
+# Register the static summary route before the dynamic order-id route.
+@app.get("/api/orders/summary")
+def get_order_summary():
+ counts={}
+ for x in orders: counts[x["status"]]=counts.get(x["status"],0)+1
+ return {"order_count":len(orders),"total_order_value":sum(x["total_amount"] for x in orders),"currency":"INR","status_counts":counts,"shipment_exceptions":sum(1 for s in shipments if s["status"]=="exception")}
 @app.get("/api/orders/{order_id}")
 def get_order(order_id:str): return find_order(order_id)
 @app.get("/api/orders/{order_id}/status")
@@ -28,8 +34,3 @@ def get_shipment_tracking(order_id:str):
  s=next((s for s in shipments if s["shipment_id"]==x["shipment_id"]),None)
  if not s: raise HTTPException(404,"Shipment tracking not found")
  return s
-@app.get("/api/orders/summary")
-def get_order_summary():
- counts={}
- for x in orders: counts[x["status"]]=counts.get(x["status"],0)+1
- return {"order_count":len(orders),"total_order_value":sum(x["total_amount"] for x in orders),"currency":"INR","status_counts":counts,"shipment_exceptions":sum(1 for s in shipments if s["status"]=="exception")}
