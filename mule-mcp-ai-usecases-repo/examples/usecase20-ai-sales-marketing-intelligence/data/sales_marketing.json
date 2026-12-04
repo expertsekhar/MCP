@@ -1,0 +1,33 @@
+{
+ "as_of":"2026-12-04",
+ "campaigns":[
+  {"campaign_id":"CAM-101","name":"Manufacturing AI Webinar","channel":"webinar","spend_inr":250000,"attributed_revenue_inr":900000,"leads_generated":40,"status":"completed","owner":"Marketing Ops"},
+  {"campaign_id":"CAM-102","name":"Q4 Executive Outreach","channel":"email","spend_inr":180000,"attributed_revenue_inr":540000,"leads_generated":30,"status":"active","owner":"Demand Generation"},
+  {"campaign_id":"CAM-103","name":"Solar Technology Summit","channel":"event","spend_inr":400000,"attributed_revenue_inr":600000,"leads_generated":25,"status":"completed","owner":"Field Marketing"}
+ ],
+ "leads":[
+  {"lead_id":"LEAD-1001","name":"Aarav Mehta","company":"Acme Industries","source_campaign":"CAM-101","segment":"enterprise_manufacturing","status":"converted","score":88,"owner":"Riya Sharma"},
+  {"lead_id":"LEAD-1002","name":"Nisha Rao","company":"Northwind Traders","source_campaign":"CAM-102","segment":"mid_market","status":"qualified","score":74,"owner":"Arjun Das"},
+  {"lead_id":"LEAD-1003","name":"Kabir Sen","company":"Contoso Ltd","source_campaign":"CAM-101","segment":"enterprise_technology","status":"new","score":42,"owner":"Meera Iyer"},
+  {"lead_id":"LEAD-1004","name":"Diya Iyer","company":"BlueRiver Energy","source_campaign":"CAM-103","segment":"enterprise_energy","status":"converted","score":91,"owner":"Riya Sharma"},
+  {"lead_id":"LEAD-1005","name":"Ishaan Das","company":"Northwind Traders","source_campaign":"CAM-102","segment":"mid_market","status":"disqualified","score":25,"owner":"Arjun Das"},
+  {"lead_id":"LEAD-1006","name":"Mira Kapoor","company":"Acme Industries","source_campaign":"CAM-103","segment":"enterprise_manufacturing","status":"qualified","score":79,"owner":"Meera Iyer"}
+ ],
+ "segments":[
+  {"segment_id":"SEG-01","name":"Enterprise Manufacturing","criteria_label":"Curated synthetic segment","customer_count":18,"pipeline_inr":4200000},
+  {"segment_id":"SEG-02","name":"Enterprise Technology","criteria_label":"Curated synthetic segment","customer_count":12,"pipeline_inr":3100000},
+  {"segment_id":"SEG-03","name":"Mid-Market","criteria_label":"Curated synthetic segment","customer_count":35,"pipeline_inr":1850000},
+  {"segment_id":"SEG-04","name":"Enterprise Energy","criteria_label":"Curated synthetic segment","customer_count":9,"pipeline_inr":2600000}
+ ],
+ "opportunities":[
+  {"opportunity_id":"OPP-2001","account":"Acme Industries","campaign_id":"CAM-101","stage":"proposal","amount_inr":850000,"probability":0.65,"owner":"Riya Sharma"},
+  {"opportunity_id":"OPP-2002","account":"Northwind Traders","campaign_id":"CAM-102","stage":"discovery","amount_inr":420000,"probability":0.25,"owner":"Arjun Das"},
+  {"opportunity_id":"OPP-2003","account":"BlueRiver Energy","campaign_id":"CAM-103","stage":"negotiation","amount_inr":600000,"probability":0.80,"owner":"Riya Sharma"},
+  {"opportunity_id":"OPP-2004","account":"Contoso Ltd","campaign_id":"CAM-101","stage":"qualification","amount_inr":300000,"probability":0.40,"owner":"Meera Iyer"}
+ ],
+ "sales_targets":[
+  {"owner":"Riya Sharma","target_inr":1000000,"closed_won_inr":650000},
+  {"owner":"Arjun Das","target_inr":800000,"closed_won_inr":320000},
+  {"owner":"Meera Iyer","target_inr":750000,"closed_won_inr":410000}
+ ]
+}
