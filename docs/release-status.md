@@ -12,34 +12,44 @@ All repository pull requests #1–#16 are merged into `main`.
 | #3–#15 | Use Cases 08–20 | Merged |
 | #16 | Master catalogue, architecture and release governance | Merged |
 
-Squash merges were used. The final merge of PR #16 was commit `db6d084adb145cb567d3b2b0c0814825e9ede046`.
+Squash merges were used. The master catalogue PR #16 was merged before this final CI remediation.
 
 ## CI evidence
 
-The latest known GitHub Actions runs for the updated workflows in PRs #5–#15 completed successfully, including the corrected ITSM knowledge-search test in PR #9.
+The following post-consolidation GitHub Actions runs have been verified successful on `main`:
+- Use Case 06 — Customer 360 Insights
+- Use Case 07 — Billing Assistant (after correcting literal escaped line breaks in `requirements.txt`)
+- Use Case 08 — Procurement Assistant
+- Use Case 09 — Finance Assistant
 
-The current-commit workflow lookup did not return push-triggered workflow runs for PRs #3 and #4. This status document does not mark those two examples as CI-verified. PRs #1–#2 also require their historical CI evidence to be checked if a complete validation record is required.
+The updated workflows for Use Cases 06–09 now invoke tests using `python -m pytest -q`. The previously corrected workflows for Use Cases 10–20 also use this explicit invocation; their latest known feature-branch runs completed successfully before merge. A final all-workflow run on the exact consolidated commit has not been completed.
 
-A passing Python test suite validates the example's mock application and tests; it does not validate live Mule runtime deployment, enterprise connectors, MCP network transport or AI-agent behavior.
+PR merge status and a passing Python test suite do not validate deployed Mule applications, live enterprise connectors, MCP network transport or AI-agent behavior.
 
 ## Repository scope
 
 Use Cases 06–20 are represented by merged repository pull requests and are included in the example tree.
 
-Use Cases 01–05 have earlier starter/release-package history, but their repository paths, source files and validation artifacts have not been confirmed in this repository. They must be added or deliberately excluded before claiming a complete, reproducible 20-use-case repository release.
+Use Cases 01–05 are not yet complete repository examples:
+- Use Case 01 currently has only a short README/flow placeholder.
+- Use Cases 02–05 have earlier starter/release-package history, but their complete source trees and validation evidence are not present in the repository.
 
-## Release readiness
+Consequently, the current repository must not be described as a complete 20-use-case code release. Its implemented example collection is Use Cases 06–20.
 
-The repository consolidation is complete. A fully validated 20-use-case product release is **not yet certified**.
+## Release readiness decision
 
-Before publishing a versioned release, complete these gates:
+**Repository consolidation: complete.**
+**Implemented example scope: 15 examples (Use Cases 06–20).**
+**Full 20-use-case v1.0.0 release: not ready.**
 
-1. Locate and verify the source and repository paths for Use Cases 01–05, or explicitly define the release as Use Cases 06–20.
-2. Run a consolidated CI matrix on the final `main` commit and preserve test logs/results.
+Remaining release gates:
+
+1. Implement and commit complete source trees for Use Cases 01–05, or formally scope the first release to Use Cases 06–20.
+2. Run a consolidated CI matrix on the exact release commit and preserve logs/test counts.
 3. Review dependency pinning, license notices and third-party component compatibility.
 4. Validate Mule XML/POM projects in the target Anypoint Studio and Mule runtime; add MUnit evidence.
 5. Confirm whether each MCP component implements a real transport or is a transport-neutral facade.
 6. Complete security review for authorization, tenant boundaries, prompt injection, audit and data minimization.
-7. Record exact commit SHA, scope, test evidence and known limitations in a release manifest.
+7. Create a release manifest with the exact commit SHA, scope, test evidence and known limitations.
 
 No version tag or GitHub Release is recorded by this status update.
