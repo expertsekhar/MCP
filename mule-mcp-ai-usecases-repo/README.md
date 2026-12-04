@@ -2,7 +2,7 @@
 # Mule + MCP AI Use Cases
 
 Reference implementation for the book:
-**50 Use Cases of Mule + MCP: By Example**
+**20 Use Cases of Mule + MCP: By Example**
 
 This repository demonstrates how AI agents interact with enterprise systems through:
 - MuleSoft APIs
