@@ -1,0 +1,1 @@
+Keep fixtures synthetic, tools narrowly scoped and read-only, and tests comprehensive. Add tests for authorization boundaries and downstream failures. Clearly document anything not validated against a live Mule runtime or MCP SDK.

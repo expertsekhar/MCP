@@ -1,0 +1,24 @@
+name: Use Case 07 - AI Billing Assistant
+on:
+  pull_request:
+    paths:
+      - 'mule-mcp-ai-usecases-repo/examples/usecase07-ai-billing-assistant/**'
+      - '.github/workflows/usecase07-ai-billing-assistant.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'mule-mcp-ai-usecases-repo/examples/usecase07-ai-billing-assistant/**'
+      - '.github/workflows/usecase07-ai-billing-assistant.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mule-mcp-ai-usecases-repo/examples/usecase07-ai-billing-assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: pytest -q
