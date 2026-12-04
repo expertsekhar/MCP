@@ -1,0 +1,5 @@
+[
+ {"order_id":"ORD-1001","customer_id":"CUS-101","order_date":"2026-12-01","status":"shipped","currency":"INR","total_amount":125000,"items":[{"sku":"SOL-550","description":"Solar module batch","quantity":100,"unit_price":1250}],"shipment_id":"SHP-7001","expected_delivery":"2026-12-08"},
+ {"order_id":"ORD-1002","customer_id":"CUS-102","order_date":"2026-12-02","status":"processing","currency":"INR","total_amount":78000,"items":[{"sku":"INV-220","description":"String inverter","quantity":4,"unit_price":19500}],"shipment_id":null,"expected_delivery":"2026-12-12"},
+ {"order_id":"ORD-1003","customer_id":"CUS-103","order_date":"2026-11-28","status":"delayed","currency":"INR","total_amount":46000,"items":[{"sku":"CAB-030","description":"DC cable kit","quantity":20,"unit_price":2300}],"shipment_id":"SHP-7003","expected_delivery":"2026-12-05"}
+]
