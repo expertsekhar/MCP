@@ -1,0 +1,32 @@
+{
+ "as_of":"2026-12-04",
+ "projects":[
+  {"project_id":"PRJ-1001","name":"ERP Modernization","sponsor":"CIO Office","manager":"Riya Sharma","status":"in_progress","health":"amber","start_date":"2026-07-01","target_date":"2027-03-31","budget_inr":12000000,"actual_cost_inr":6800000,"progress_percent":58,"schedule_status":"at_risk","risk_ids":["RSK-7001"]},
+  {"project_id":"PRJ-1002","name":"Customer Data Platform","sponsor":"Chief Data Officer","manager":"Arjun Das","status":"in_progress","health":"green","start_date":"2026-08-01","target_date":"2027-04-30","budget_inr":8500000,"actual_cost_inr":3200000,"progress_percent":42,"schedule_status":"on_track","risk_ids":[]},
+  {"project_id":"PRJ-1003","name":"AI Service Desk","sponsor":"COO Office","manager":"Meera Iyer","status":"in_progress","health":"red","start_date":"2026-06-01","target_date":"2027-01-31","budget_inr":6000000,"actual_cost_inr":5100000,"progress_percent":55,"schedule_status":"delayed","risk_ids":["RSK-7002","RSK-7003"]},
+  {"project_id":"PRJ-1004","name":"Supply Chain Visibility","sponsor":"Chief Supply Chain Officer","manager":"Kabir Sen","status":"planned","health":"green","start_date":"2027-01-01","target_date":"2027-06-30","budget_inr":4500000,"actual_cost_inr":0,"progress_percent":0,"schedule_status":"not_started","risk_ids":[]}
+ ],
+ "milestones":[
+  {"milestone_id":"MS-2001","project_id":"PRJ-1001","name":"Core design sign-off","due_date":"2026-11-30","status":"overdue"},
+  {"milestone_id":"MS-2002","project_id":"PRJ-1001","name":"Integration test exit","due_date":"2027-01-31","status":"planned"},
+  {"milestone_id":"MS-2003","project_id":"PRJ-1002","name":"Data model baseline","due_date":"2026-12-20","status":"in_progress"},
+  {"milestone_id":"MS-2004","project_id":"PRJ-1003","name":"Pilot acceptance","due_date":"2026-11-25","status":"overdue"},
+  {"milestone_id":"MS-2005","project_id":"PRJ-1004","name":"Mobilization complete","due_date":"2027-01-31","status":"planned"}
+ ],
+ "resources":[
+  {"allocation_id":"AL-3001","project_id":"PRJ-1001","role":"Integration Architect","resource_ref":"RES-01","allocation_percent":80},
+  {"allocation_id":"AL-3002","project_id":"PRJ-1001","role":"Integration Engineer","resource_ref":"RES-02","allocation_percent":100},
+  {"allocation_id":"AL-3003","project_id":"PRJ-1002","role":"Data Engineer","resource_ref":"RES-03","allocation_percent":75},
+  {"allocation_id":"AL-3004","project_id":"PRJ-1003","role":"AI Engineer","resource_ref":"RES-04","allocation_percent":100},
+  {"allocation_id":"AL-3005","project_id":"PRJ-1003","role":"QA Engineer","resource_ref":"RES-05","allocation_percent":60}
+ ],
+ "dependencies":[
+  {"dependency_id":"DEP-4001","project_id":"PRJ-1001","depends_on":"PRJ-1002","description":"Customer master data readiness","status":"at_risk"},
+  {"dependency_id":"DEP-4002","project_id":"PRJ-1003","depends_on":"PRJ-1001","description":"Identity and access integration","status":"blocked"}
+ ],
+ "risks":[
+  {"risk_id":"RSK-7001","project_id":"PRJ-1001","title":"Integration design sign-off delay","severity":"high","status":"open","owner":"Riya Sharma"},
+  {"risk_id":"RSK-7002","project_id":"PRJ-1003","title":"Environment readiness dependency","severity":"high","status":"open","owner":"Meera Iyer"},
+  {"risk_id":"RSK-7003","project_id":"PRJ-1003","title":"Pilot acceptance criteria unresolved","severity":"medium","status":"monitoring","owner":"Meera Iyer"}
+ ]
+}
