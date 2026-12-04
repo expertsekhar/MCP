@@ -1,0 +1,14 @@
+{
+ "customers":[
+  {"customer_id":"C1001","name":"Acme Industries","account_status":"active","credit_limit":1500000,"currency":"INR","billing_contact":"ap@acme.example"},
+  {"customer_id":"C1002","name":"Northwind Traders","account_status":"active","credit_limit":900000,"currency":"INR","billing_contact":"finance@northwind.example"},
+  {"customer_id":"C1003","name":"Contoso Ltd","account_status":"review","credit_limit":500000,"currency":"INR","billing_contact":"billing@contoso.example"}],
+ "invoices":[
+  {"invoice_id":"INV-2026-1001","customer_id":"C1001","issue_date":"2026-10-01","due_date":"2026-10-31","total_amount":245000,"amount_paid":245000,"amount_due":0,"status":"paid","currency":"INR"},
+  {"invoice_id":"INV-2026-1002","customer_id":"C1001","issue_date":"2026-11-01","due_date":"2026-12-01","total_amount":185000,"amount_paid":85000,"amount_due":100000,"status":"partially_paid","currency":"INR"},
+  {"invoice_id":"INV-2026-1003","customer_id":"C1002","issue_date":"2026-10-15","due_date":"2026-11-14","total_amount":89000,"amount_paid":0,"amount_due":89000,"status":"overdue","currency":"INR"},
+  {"invoice_id":"INV-2026-1004","customer_id":"C1003","issue_date":"2026-11-05","due_date":"2026-12-05","total_amount":132000,"amount_paid":0,"amount_due":132000,"status":"open","currency":"INR"}],
+ "payments":[
+  {"payment_id":"PAY-7001","customer_id":"C1001","invoice_id":"INV-2026-1001","payment_date":"2026-10-20","amount":245000,"status":"applied","method":"bank_transfer","currency":"INR"},
+  {"payment_id":"PAY-7002","customer_id":"C1001","invoice_id":"INV-2026-1002","payment_date":"2026-11-20","amount":85000,"status":"applied","method":"bank_transfer","currency":"INR"},
+  {"payment_id":"PAY-7003","customer_id":"C1002","invoice_id":null,"payment_date":"2026-11-28","amount":15000,"status":"unapplied","method":"bank_transfer","currency":"INR"}]}
