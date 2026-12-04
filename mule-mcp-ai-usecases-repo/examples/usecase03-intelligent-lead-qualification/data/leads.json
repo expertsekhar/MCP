@@ -1,0 +1,6 @@
+[
+ {"lead_id":"LEAD-1001","name":"Asha Rao","company":"Acme Industries","role":"IT Director","industry":"Manufacturing","company_size":"enterprise","fit_score":36,"intent_score":27,"engagement_score":18,"profile_completeness_score":9,"campaigns":["CMP-501"],"consent_status":"opted_in","region":"APAC"},
+ {"lead_id":"LEAD-1002","name":"Rohan Sen","company":"Northwind Traders","role":"Operations Manager","industry":"Retail","company_size":"mid_market","fit_score":28,"intent_score":18,"engagement_score":12,"profile_completeness_score":8,"campaigns":["CMP-502"],"consent_status":"unknown","region":"EMEA"},
+ {"lead_id":"LEAD-1003","name":"Mira Das","company":"Contoso Energy","role":"CFO","industry":"Energy","company_size":"enterprise","fit_score":20,"intent_score":12,"engagement_score":7,"profile_completeness_score":6,"campaigns":[],"consent_status":"opted_out","region":"APAC"},
+ {"lead_id":"LEAD-1004","name":"Dev Patel","company":"Fabrikam Systems","role":"VP Technology","industry":"Technology","company_size":"enterprise","fit_score":34,"intent_score":24,"engagement_score":15,"profile_completeness_score":10,"campaigns":["CMP-501","CMP-503"],"consent_status":"opted_in","region":"NA"}
+]

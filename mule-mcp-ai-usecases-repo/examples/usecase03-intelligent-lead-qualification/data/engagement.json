@@ -1,0 +1,6 @@
+[
+ {"lead_id":"LEAD-1001","email_opens":4,"email_clicks":2,"webinar_attended":true,"last_activity":"2026-12-02"},
+ {"lead_id":"LEAD-1002","email_opens":2,"email_clicks":1,"webinar_attended":false,"last_activity":"2026-11-29"},
+ {"lead_id":"LEAD-1003","email_opens":0,"email_clicks":0,"webinar_attended":false,"last_activity":null},
+ {"lead_id":"LEAD-1004","email_opens":3,"email_clicks":3,"webinar_attended":true,"last_activity":"2026-12-03"}
+]
