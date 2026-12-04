@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+      http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+  <http:listener-config name="httpListener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+  <http:request-config name="contractService"><http:request-connection host="${contract.service.host}" port="${contract.service.port}" protocol="HTTP"/></http:request-config>
+  <flow name="contract-health">
+    <http:listener config-ref="httpListener" path="/api/health" allowedMethods="GET"/>
+    <http:request config-ref="contractService" method="GET" path="/api/health"/>
+  </flow>
+  <flow name="contract-list">
+    <http:listener config-ref="httpListener" path="/api/contracts" allowedMethods="GET"/>
+    <http:request config-ref="contractService" method="GET" path="/api/contracts">
+      <http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params>
+    </http:request>
+  </flow>
+  <flow name="contract-detail">
+    <http:listener config-ref="httpListener" path="/api/contracts/{contractId}" allowedMethods="GET"/>
+    <http:request config-ref="contractService" method="GET" path="/api/contracts/#[attributes.uriParams.contractId]"/>
+  </flow>
+  <flow name="contract-renewals">
+    <http:listener config-ref="httpListener" path="/api/renewals" allowedMethods="GET"/>
+    <http:request config-ref="contractService" method="GET" path="/api/renewals">
+      <http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params>
+    </http:request>
+  </flow>
+</mule>
