@@ -1,0 +1,4 @@
+[
+ {"shipment_id":"SHP-7001","order_id":"ORD-1001","carrier":"Example Logistics","tracking_number":"TRK-SYN-7001","status":"in_transit","last_checkpoint":"Kolkata distribution hub","last_updated":"2026-12-03T10:30:00+05:30"},
+ {"shipment_id":"SHP-7003","order_id":"ORD-1003","carrier":"Sample Freight","tracking_number":"TRK-SYN-7003","status":"exception","last_checkpoint":"Regional transit facility - review pending","last_updated":"2026-12-03T08:15:00+05:30"}
+]
