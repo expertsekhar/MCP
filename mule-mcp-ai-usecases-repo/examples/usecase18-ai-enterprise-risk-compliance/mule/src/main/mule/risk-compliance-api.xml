@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+ <http:listener-config name="listener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+ <http:request-config name="governanceService"><http:request-connection host="${governance.service.host}" port="${governance.service.port}" protocol="HTTP"/></http:request-config>
+ <flow name="governance-health"><http:listener config-ref="listener" path="/api/health" allowedMethods="GET"/><http:request config-ref="governanceService" method="GET" path="/api/health"/></flow>
+ <flow name="risk-register"><http:listener config-ref="listener" path="/api/risks" allowedMethods="GET"/><http:request config-ref="governanceService" method="GET" path="/api/risks"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="control-register"><http:listener config-ref="listener" path="/api/controls" allowedMethods="GET"/><http:request config-ref="governanceService" method="GET" path="/api/controls"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="audit-findings"><http:listener config-ref="listener" path="/api/audit/findings" allowedMethods="GET"/><http:request config-ref="governanceService" method="GET" path="/api/audit/findings"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="compliance-summary"><http:listener config-ref="listener" path="/api/compliance/summary" allowedMethods="GET"/><http:request config-ref="governanceService" method="GET" path="/api/compliance/summary"/></flow>
+</mule>
