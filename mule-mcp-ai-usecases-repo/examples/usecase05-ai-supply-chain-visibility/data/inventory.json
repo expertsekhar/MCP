@@ -1,0 +1,5 @@
+[
+ {"sku":"MOD-550","description":"550W solar module","warehouse":"WH-KOL-01","available_qty":1200,"reserved_qty":300,"reorder_point":500,"unit":"pcs"},
+ {"sku":"INV-220","description":"String inverter","warehouse":"WH-BLR-02","available_qty":85,"reserved_qty":40,"reorder_point":100,"unit":"pcs"},
+ {"sku":"CAB-030","description":"DC cable kit","warehouse":"WH-KOL-01","available_qty":420,"reserved_qty":60,"reorder_point":200,"unit":"kits"}
+]
