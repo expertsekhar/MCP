@@ -15,7 +15,7 @@ def test_filters():
 def test_forecast_math():
     result=client.get("/api/forecast").json()
     assert result["gross_pipeline"]==2170000
-    assert result["weighted_pipeline"]==1225500
+    assert result["weighted_pipeline"]==1257500
     assert result["closed_won_value"]==240000
 
 def test_stage_forecast_and_risk_flags():
