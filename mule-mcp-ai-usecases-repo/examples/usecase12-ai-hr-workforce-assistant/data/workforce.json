@@ -1,0 +1,26 @@
+{
+  "employees": [
+    {"employee_id":"EMP-1001","name":"Aarav Mehta","department":"Engineering","role":"Integration Engineer","location":"Bengaluru","employment_status":"active","manager_id":"MGR-01","skills":["MuleSoft","REST APIs","Java"],"training_completed":["Secure Coding 2026","Data Privacy Awareness"]},
+    {"employee_id":"EMP-1002","name":"Diya Sen","department":"Data & AI","role":"Data Engineer","location":"Kolkata","employment_status":"active","manager_id":"MGR-02","skills":["Python","SQL","Data Engineering"],"training_completed":["Data Privacy Awareness","Cloud Fundamentals"]},
+    {"employee_id":"EMP-1003","name":"Kabir Rao","department":"Engineering","role":"QA Engineer","location":"Kolkata","employment_status":"active","manager_id":"MGR-01","skills":["API Testing","Python","Automation"],"training_completed":["Secure Coding 2026"]},
+    {"employee_id":"EMP-1004","name":"Mira Nair","department":"Human Resources","role":"HR Business Partner","location":"Bengaluru","employment_status":"active","manager_id":"MGR-03","skills":["Workforce Planning","HR Operations"],"training_completed":["Data Privacy Awareness"]}
+  ],
+  "leave_balances": [
+    {"employee_id":"EMP-1001","annual_leave_days":12,"sick_leave_days":8,"as_of":"2026-12-01"},
+    {"employee_id":"EMP-1002","annual_leave_days":9,"sick_leave_days":7,"as_of":"2026-12-01"},
+    {"employee_id":"EMP-1003","annual_leave_days":15,"sick_leave_days":6,"as_of":"2026-12-01"},
+    {"employee_id":"EMP-1004","annual_leave_days":11,"sick_leave_days":8,"as_of":"2026-12-01"}
+  ],
+  "training": [
+    {"record_id":"TR-501","employee_id":"EMP-1001","course":"Secure Coding 2026","status":"completed","completed_on":"2026-08-15"},
+    {"record_id":"TR-502","employee_id":"EMP-1001","course":"Data Privacy Awareness","status":"completed","completed_on":"2026-09-10"},
+    {"record_id":"TR-503","employee_id":"EMP-1002","course":"Cloud Fundamentals","status":"completed","completed_on":"2026-07-22"},
+    {"record_id":"TR-504","employee_id":"EMP-1003","course":"Secure Coding 2026","status":"completed","completed_on":"2026-08-18"},
+    {"record_id":"TR-505","employee_id":"EMP-1004","course":"Data Privacy Awareness","status":"completed","completed_on":"2026-09-02"}
+  ],
+  "policies": [
+    {"policy_id":"POL-001","title":"Leave and Attendance Policy","category":"leave","version":"2.1","summary":"Defines leave categories, request workflow, attendance expectations and approval responsibilities.","keywords":["leave","annual leave","sick leave","attendance","approval"]},
+    {"policy_id":"POL-002","title":"Information Security Policy","category":"security","version":"1.4","summary":"Defines acceptable use, access control, information handling and security incident reporting responsibilities.","keywords":["security","access","incident","acceptable use"]},
+    {"policy_id":"POL-003","title":"Learning and Development Policy","category":"learning","version":"1.2","summary":"Describes learning requests, training records and development support processes.","keywords":["training","learning","development","course"]}
+  ]
+}
