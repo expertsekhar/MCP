@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+ <http:listener-config name="listener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+ <http:request-config name="cxService"><http:request-connection host="${cx.service.host}" port="${cx.service.port}" protocol="HTTP"/></http:request-config>
+ <flow name="cx-health"><http:listener config-ref="listener" path="/api/health" allowedMethods="GET"/><http:request config-ref="cxService" method="GET" path="/api/health"/></flow>
+ <flow name="feedback"><http:listener config-ref="listener" path="/api/feedback" allowedMethods="GET"/><http:request config-ref="cxService" method="GET" path="/api/feedback"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="sentiment-summary"><http:listener config-ref="listener" path="/api/sentiment/summary" allowedMethods="GET"/><http:request config-ref="cxService" method="GET" path="/api/sentiment/summary"/></flow>
+ <flow name="nps"><http:listener config-ref="listener" path="/api/metrics/nps" allowedMethods="GET"/><http:request config-ref="cxService" method="GET" path="/api/metrics/nps"/></flow>
+ <flow name="csat"><http:listener config-ref="listener" path="/api/metrics/csat" allowedMethods="GET"/><http:request config-ref="cxService" method="GET" path="/api/metrics/csat"/></flow>
+ <flow name="themes"><http:listener config-ref="listener" path="/api/themes" allowedMethods="GET"/><http:request config-ref="cxService" method="GET" path="/api/themes"/></flow>
+</mule>
