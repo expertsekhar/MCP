@@ -1,0 +1,23 @@
+name: Use Case 01 - AI Customer Support Agent
+on:
+  push:
+    paths:
+      - 'mule-mcp-ai-usecases-repo/examples/usecase01-ai-customer-support-agent/**'
+      - '.github/workflows/usecase01-ai-customer-support-agent.yml'
+  pull_request:
+    paths:
+      - 'mule-mcp-ai-usecases-repo/examples/usecase01-ai-customer-support-agent/**'
+      - '.github/workflows/usecase01-ai-customer-support-agent.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mule-mcp-ai-usecases-repo/examples/usecase01-ai-customer-support-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
