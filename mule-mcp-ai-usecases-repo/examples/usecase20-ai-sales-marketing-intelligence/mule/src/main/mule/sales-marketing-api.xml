@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+ <http:listener-config name="listener"><http:listener-connection host="0.0.0.0" port="8081"/></http:listener-config>
+ <http:request-config name="backend"><http:request-connection host="${sales.marketing.service.host}" port="${sales.marketing.service.port}" protocol="HTTP"/></http:request-config>
+ <flow name="campaigns"><http:listener config-ref="listener" path="/api/campaigns" allowedMethods="GET"/><http:request config-ref="backend" method="GET" path="/api/campaigns"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="leads"><http:listener config-ref="listener" path="/api/leads" allowedMethods="GET"/><http:request config-ref="backend" method="GET" path="/api/leads"><http:query-params><![CDATA[#[attributes.queryParams]]]></http:query-params></http:request></flow>
+ <flow name="sales-performance"><http:listener config-ref="listener" path="/api/sales/performance" allowedMethods="GET"/><http:request config-ref="backend" method="GET" path="/api/sales/performance"/></flow>
+ <flow name="marketing-roi"><http:listener config-ref="listener" path="/api/marketing/roi" allowedMethods="GET"/><http:request config-ref="backend" method="GET" path="/api/marketing/roi"/></flow>
+</mule>
