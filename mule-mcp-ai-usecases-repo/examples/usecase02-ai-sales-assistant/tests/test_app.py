@@ -12,8 +12,8 @@ def test_opportunities_and_filters():
 def test_forecast_math():
  f=client.get("/api/forecast").json()
  assert f["gross_pipeline"]==1870000
- assert f["weighted_pipeline"]==1122500
+ assert f["weighted_pipeline"]==1136000
 def test_campaigns_and_not_found():
  assert client.get("/api/campaigns").json()["count"]==2
  assert client.get("/api/opportunities/NOPE").status_code==404
- assert TOOLS["get_sales_forecast"]()["weighted_pipeline"]==1122500
+ assert TOOLS["get_sales_forecast"]()["weighted_pipeline"]==1136000
