@@ -1,0 +1,23 @@
+{
+  "incidents": [
+    {"incident_id":"INC-4001","title":"ERP integration latency","service":"ERP Integration","priority":"P2","status":"in_progress","assigned_team":"Integration Support","created_at":"2026-12-03T08:30:00+05:30","sla_target_hours":8,"elapsed_hours":5},
+    {"incident_id":"INC-4002","title":"Warehouse handheld login failures","service":"Warehouse Systems","priority":"P1","status":"open","assigned_team":"Infrastructure Support","created_at":"2026-12-04T07:00:00+05:30","sla_target_hours":2,"elapsed_hours":1},
+    {"incident_id":"INC-4003","title":"Executive dashboard stale data","service":"Analytics Platform","priority":"P3","status":"resolved","assigned_team":"Data Platform","created_at":"2026-12-02T10:00:00+05:30","sla_target_hours":24,"elapsed_hours":10},
+    {"incident_id":"INC-4004","title":"Email delivery delay","service":"Corporate Email","priority":"P2","status":"open","assigned_team":"Messaging Support","created_at":"2026-12-03T09:00:00+05:30","sla_target_hours":8,"elapsed_hours":10}
+  ],
+  "service_requests": [
+    {"request_id":"REQ-5101","title":"New employee laptop setup","category":"end_user_computing","status":"in_fulfilment","requested_for":"EMP-1001","target_date":"2026-12-06"},
+    {"request_id":"REQ-5102","title":"Development environment access","category":"access","status":"awaiting_approval","requested_for":"EMP-1002","target_date":"2026-12-08"},
+    {"request_id":"REQ-5103","title":"Shared mailbox access","category":"collaboration","status":"completed","requested_for":"EMP-1003","target_date":"2026-12-03"}
+  ],
+  "changes": [
+    {"change_id":"CHG-6101","title":"API gateway certificate renewal","type":"standard","status":"scheduled","planned_start":"2026-12-06T22:00:00+05:30","risk":"low","service":"API Gateway"},
+    {"change_id":"CHG-6102","title":"ERP integration runtime upgrade","type":"normal","status":"under_review","planned_start":"2026-12-10T21:00:00+05:30","risk":"medium","service":"ERP Integration"},
+    {"change_id":"CHG-6103","title":"Core network firmware maintenance","type":"normal","status":"approved","planned_start":"2026-12-12T23:00:00+05:30","risk":"high","service":"Network"}
+  ],
+  "knowledge": [
+    {"article_id":"KB-101","title":"Troubleshooting ERP API latency","category":"integration","summary":"Check API gateway metrics, downstream response times, retry rates and correlation IDs before escalating to the owning service team.","keywords":["ERP","API","latency","gateway","integration"]},
+    {"article_id":"KB-102","title":"Warehouse handheld login troubleshooting","category":"identity","summary":"Verify device connectivity, identity provider availability, account status and approved device enrollment before escalation.","keywords":["warehouse","handheld","login","identity","device"]},
+    {"article_id":"KB-103","title":"Email delivery delay checks","category":"messaging","summary":"Review mail queue depth, connector health, transport errors and service health notifications.","keywords":["email","delivery","mail","queue","messaging"]}
+  ]
+}
