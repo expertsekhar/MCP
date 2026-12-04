@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+ <http:listener-config name="procurementListener"><http:listener-connection host="0.0.0.0" port="8082"/></http:listener-config>
+ <http:request-config name="procurementBackend"><http:request-connection host="${procurement.backend.host}" port="${procurement.backend.port}" protocol="HTTPS"/></http:request-config>
+ <flow name="procurement-summary"><http:listener config-ref="procurementListener" path="/api/procurement/summary" allowedMethods="GET"/><http:request config-ref="procurementBackend" method="GET" path="/procurement/summary"/></flow>
+ <flow name="purchase-order-list"><http:listener config-ref="procurementListener" path="/api/purchase-orders" allowedMethods="GET"/><http:request config-ref="procurementBackend" method="GET" path="/purchase-orders"/></flow>
+ <flow name="purchase-order-detail"><http:listener config-ref="procurementListener" path="/api/purchase-orders/{poId}" allowedMethods="GET"/><http:request config-ref="procurementBackend" method="GET" path="#['/purchase-orders/' ++ attributes.uriParams.poId]"/></flow>
+</mule>
