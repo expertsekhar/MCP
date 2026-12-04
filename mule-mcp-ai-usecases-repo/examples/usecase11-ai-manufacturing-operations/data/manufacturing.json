@@ -1,0 +1,24 @@
+{
+  "lines": [
+    {"line_id":"LINE-01","name":"Solar Module Assembly A","site":"Plant-West","status":"running","planned_minutes":480,"operating_minutes":420,"ideal_cycle_seconds":30,"total_count":760,"good_count":744,"current_product":"PV-MODULE-550"},
+    {"line_id":"LINE-02","name":"Cell Stringing B","site":"Plant-West","status":"attention","planned_minutes":480,"operating_minutes":360,"ideal_cycle_seconds":24,"total_count":520,"good_count":493,"current_product":"CELL-182"},
+    {"line_id":"LINE-03","name":"Module Packaging C","site":"Plant-East","status":"running","planned_minutes":450,"operating_minutes":430,"ideal_cycle_seconds":20,"total_count":1200,"good_count":1194,"current_product":"PV-PACK-550"}
+  ],
+  "work_orders": [
+    {"work_order_id":"WO-7001","line_id":"LINE-01","product":"PV-MODULE-550","planned_quantity":800,"completed_quantity":760,"status":"in_progress","priority":"high","planned_completion":"2026-12-04"},
+    {"work_order_id":"WO-7002","line_id":"LINE-02","product":"CELL-182","planned_quantity":600,"completed_quantity":520,"status":"at_risk","priority":"high","planned_completion":"2026-12-04"},
+    {"work_order_id":"WO-7003","line_id":"LINE-03","product":"PV-PACK-550","planned_quantity":1200,"completed_quantity":1200,"status":"completed","priority":"normal","planned_completion":"2026-12-03"}
+  ],
+  "downtime": [
+    {"event_id":"DT-8001","line_id":"LINE-01","reason":"Material replenishment","duration_minutes":25,"status":"closed","impact":"medium"},
+    {"event_id":"DT-8002","line_id":"LINE-02","reason":"Stringing head alignment","duration_minutes":75,"status":"open","impact":"high"},
+    {"event_id":"DT-8003","line_id":"LINE-02","reason":"Unplanned quality inspection","duration_minutes":45,"status":"closed","impact":"medium"},
+    {"event_id":"DT-8004","line_id":"LINE-03","reason":"Planned changeover","duration_minutes":20,"status":"closed","impact":"low"}
+  ],
+  "defects": [
+    {"defect_id":"QC-9001","line_id":"LINE-01","category":"Soldering","severity":"minor","quantity":8,"status":"under_review"},
+    {"defect_id":"QC-9002","line_id":"LINE-02","category":"String alignment","severity":"major","quantity":19,"status":"open"},
+    {"defect_id":"QC-9003","line_id":"LINE-02","category":"Micro-crack","severity":"critical","quantity":8,"status":"open"},
+    {"defect_id":"QC-9004","line_id":"LINE-03","category":"Packaging label","severity":"minor","quantity":6,"status":"closed"}
+  ]
+}
